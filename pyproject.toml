@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flask-socketio-sample"
+version = "1.0.0"
+description = "Flask-SocketIO sample: broadcast messages and a server-side background task."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Franco Parodi" }]
+requires-python = ">=3.10"
+dependencies = [
+    "Flask>=3.0",
+    "Flask-SocketIO>=5.3",
+    "simple-websocket>=1.0",
+]
+
+[project.optional-dependencies]
+prod = ["gunicorn>=22"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "pre-commit>=3.5"]
+
+[project.urls]
+Repository = "https://github.com/francoparodi/flask_socketio_sample"
+
+[tool.setuptools]
+packages = ["socketio_sample"]
+
+[tool.setuptools.package-data]
+socketio_sample = ["templates/*.html", "static/**/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "ARG", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["socketio_sample"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
