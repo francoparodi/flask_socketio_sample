@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<form id="message-form" class="mb-3" autocomplete="off">
+  <div class="input-group mb-3">
+    <input type="text" class="form-control" id="message-text" maxlength="1000"
+           placeholder="Message to broadcast" aria-label="Message to broadcast">
+    <button type="submit" class="btn btn-primary">Send</button>
+  </div>
+  <button type="button" id="start-ticker" class="btn btn-success">Start ticker</button>
+  <button type="button" id="stop-ticker" class="btn btn-danger">Stop ticker</button>
+  <button type="button" id="clear-log" class="btn btn-secondary">Clear</button>
+  <span id="status" class="ms-2 text-body-secondary"></span>
+</form>
+
+<pre id="log" class="log border rounded p-2" aria-live="polite"></pre>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
